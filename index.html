@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Keep Rising 365</title>
+<meta name="theme-color" content="#0F7B5F">
+<meta name="description" content="Daily habit tracker, 30-day challenge and 365-day progress">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F5F2; --surface:#FFFFFF; --fg:#17231F; --muted:#5E6E68; --line:#DDE4DF;
+  --accent:#0F7B5F; --accent-ink:#FFFFFF; --warn:#C9811B; --bad:#B4432F;
+  --h0:#E6EBE8; --h1:#BFE3D2; --h2:#82CBAA; --h3:#3FA67F; --h4:#0F7B5F;
+  --font-display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --font-body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#0F1613; --surface:#18221E; --fg:#E7EFEA; --muted:#93A59D; --line:#28352F;
+  --accent:#3FBF95; --accent-ink:#06231A; --warn:#E3A44A; --bad:#E0735E;
+  --h0:#202C27; --h1:#1F4D3E; --h2:#26775C; --h3:#2FA57D; --h4:#56D6AA}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.5;
+  padding-top:max(20px,env(safe-area-inset-top,0px));padding-bottom:96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{font-size:1.35rem}
+.top small{display:block;font-family:var(--font-body);font-weight:400;font-size:.82rem;color:var(--muted)}
+.sync{font-size:.78rem;color:var(--muted);text-align:right}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.lbl{font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-weight:500}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:.9rem}
+input[type=text],input[type=date],input[type=number],input[type=email],input[type=password],textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-width:0}
+textarea{min-height:120px;resize:vertical}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:5;
+  padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+nav button{border:0;background:none;padding:8px 2px;border-radius:10px;font-size:.9rem;color:var(--muted);font-weight:500}
+nav button[aria-current=true]{background:var(--h0);color:var(--fg);font-weight:600}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring{position:relative;width:128px;height:128px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.9rem;font-weight:700}
+.datenav{display:flex;align-items:center;gap:8px}
+.datenav .d{flex:1;text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.tasks{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;list-style:none}
+.task{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.task .chk{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:transparent;font-weight:700;padding:0}
+.task.done .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.task.done .nm{color:var(--muted);text-decoration:line-through}
+.task .nm{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;background:none;border:0;padding:6px 0}
+.task button:disabled{opacity:.4;cursor:default}
+.hint{font-size:.88rem;color:var(--muted)}
+.quote{font-family:var(--font-display);font-size:1.02rem;color:var(--fg)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{font-size:.75rem;color:var(--muted);text-align:center;padding-bottom:4px}
+.cal button{aspect-ratio:1/1;border:1px solid transparent;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.9rem;padding:0;min-width:0}
+.cal button small{font-size:.66rem;color:var(--muted)}
+.cal button.today{border-color:var(--accent)}
+.cal button.sel{outline:2px solid var(--fg)}
+.cal .blank{visibility:hidden}
+[data-l="0"]{background:var(--h0)}[data-l="1"]{background:var(--h1)}[data-l="2"]{background:var(--h2)}[data-l="3"]{background:var(--h3)}[data-l="4"]{background:var(--h4)}
+[data-l="n"]{background:transparent}
+[data-l="3"] small,[data-l="4"] small{color:inherit}
+[data-l="4"],[data-l="3"]{color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);min-width:0}
+.tile b{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:.82rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;width:max-content;padding-bottom:4px}
+.heat i{border-radius:3px;display:block}
+.bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px}
+.bars>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:4px;min-width:0}
+.bars .bar{width:100%;background:var(--accent);border-radius:5px 5px 0 0;min-height:2px}
+.bars span{font-size:.7rem;color:var(--muted)}
+.bars em{font-style:normal;font-size:.7rem;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:4px;align-items:center;font-size:.75rem;color:var(--muted)}
+.legend i{width:12px;height:12px;border-radius:3px;display:block}
+table{border-collapse:separate;border-spacing:0;font-size:.9rem;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:.8rem;position:sticky;top:0;background:var(--surface)}
+td:first-child,th:first-child{position:sticky;left:0;background:var(--surface);text-align:left;z-index:1}
+tr.now td,tr.now td:first-child{background:var(--h0)}
+td button{width:26px;height:26px;border-radius:7px;border:2px solid var(--line);background:var(--bg);color:transparent;font-weight:700;padding:0}
+td button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+td button:disabled{opacity:.35;cursor:default}
+.progress{height:10px;background:var(--h0);border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent)}
+.msg{font-size:.88rem;color:var(--muted)}
+@media (max-width:480px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.progress i,.bars .bar{transition:all .3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Keep Rising 365<small id="tag"></small></h1>
+    <div class="row" style="flex-wrap:nowrap"><span class="sync" id="sync"></span><button class="btn sm" id="lang" aria-label="Language">EN</button></div>
+  </div>
+  <main id="app" class="wrap"></main>
+</div>
+<nav><div class="in" id="nav"></div></nav>
+
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
